@@ -1,0 +1,12 @@
+{
+  "name": "local-discord-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Trang đọc tin nhắn Discord chạy bằng Node.js, không cần cài thư viện.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
