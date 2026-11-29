@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101112">
+  <meta name="referrer" content="no-referrer">
+  <title>Discord Reader</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="server-rail" aria-label="Server Discord">
+      <button id="home-button" class="server-icon home-icon" aria-label="Kết nối tài khoản" title="Kết nối tài khoản">▦</button>
+      <div class="rail-rule"></div>
+      <div id="server-list" class="server-list"></div>
+      <button id="account-button" class="server-icon account-icon" aria-label="Tài khoản" title="Tài khoản">?</button>
+    </nav>
+
+    <button id="sidebar-overlay" class="sidebar-overlay" aria-label="Đóng danh sách kênh" hidden></button>
+    <aside id="channel-sidebar" class="channel-sidebar" aria-label="Danh sách kênh">
+      <div class="sidebar-heading"><span class="eyebrow">KHÔNG GIAN CỦA BẠN</span><h2 id="guild-name">Discord Reader</h2></div>
+      <label class="channel-search"><span aria-hidden="true">⌕</span><input id="channel-search" type="search" placeholder="Tìm kênh…" aria-label="Tìm kênh"></label>
+      <div id="channel-list" class="channel-list"><p class="sidebar-placeholder">Kết nối để xem các kênh của bạn.</p></div>
+      <div class="connection-box"><span id="connection-dot" class="connection-dot"></span><div><strong id="connection-label">Chưa kết nối</strong><small id="account-name">Chỉ đọc tin nhắn</small></div></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="toolbar">
+        <button id="menu-button" class="icon-button menu-button" aria-label="Mở danh sách kênh" aria-expanded="false" aria-controls="channel-sidebar">☰</button>
+        <div class="channel-heading"><span class="hash" aria-hidden="true">#</span><div><h1 id="channel-name">Tin nhắn</h1><span id="channel-description">Discord, trong một góc web gọn gàng.</span></div></div>
+        <button id="theme-button" class="quiet-button theme-button" aria-label="Đổi giao diện">Sáng</button>
+      </header>
+
+      <div class="filter-bar">
+        <span id="mode-badge" class="mode-badge">CHỈ ĐỌC</span>
+        <label class="message-search"><span aria-hidden="true">⌕</span><input id="message-search" type="search" placeholder="Tìm trong tin đã tải…" aria-label="Tìm trong tin nhắn đã tải"><kbd>/</kbd></label>
+        <button id="refresh-button" class="icon-button" aria-label="Tải lại tin mới nhất" title="Tải lại tin mới nhất" disabled>↻</button>
+      </div>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="message-scroller" class="message-scroller" aria-label="Nội dung tin nhắn" tabindex="0">
+        <div id="welcome" class="welcome">
+          <div class="welcome-mark">#</div><span class="eyebrow">DISCORD READER</span>
+          <h2>Mọi cuộc trò chuyện.<br>Một góc nhìn gọn gàng.</h2>
+          <p>Chọn server, mở kênh và đọc tin nhắn ngay trên trình duyệt của bạn.</p>
+          <button id="welcome-connect" class="primary-button">Kết nối tài khoản <span aria-hidden="true">→</span></button>
+          <button id="welcome-demo" class="text-button">Xem thử giao diện</button>
+        </div>
+        <div id="conversation" class="conversation" hidden>
+          <div class="conversation-intro"><div><span class="eyebrow" id="conversation-guild">TIN NHẮN</span><h2 id="conversation-title"># trò-chuyện</h2></div><span id="message-count" class="count-label">0 tin</span></div>
+          <button id="older-button" class="older-button" hidden>Tải tin cũ hơn ↑</button>
+          <div id="message-list" class="message-list" aria-busy="false"></div>
+          <p id="empty-state" class="empty-state" hidden></p>
+          <div class="end-marker"><span></span>Bạn đã xem đến tin mới nhất<span></span></div>
+        </div>
+      </section>
+      <footer class="status-bar"><span id="update-status">Sẵn sàng kết nối</span><label class="auto-refresh"><input id="auto-refresh" type="checkbox">Tự tải mỗi 15 giây</label></footer>
+    </main>
+  </div>
+
+  <dialog id="connect-dialog" class="connect-dialog" aria-labelledby="connect-title">
+    <button id="close-dialog" class="dialog-close icon-button" aria-label="Đóng">×</button>
+    <div class="dialog-mark">▦</div><span class="eyebrow">GÓC ĐỌC CỦA BẠN</span>
+    <h2 id="connect-title">Kết nối Discord</h2>
+    <p id="connect-description">Nhập token tài khoản của bạn để mở danh sách server và đọc tin nhắn.</p>
+    <form id="connect-form" autocomplete="off">
+      <label for="token-input" class="field-label">TOKEN TÀI KHOẢN</label>
+      <div class="token-field"><input id="token-input" type="password" name="discord-token" placeholder="Dán token vào đây" autocomplete="off" autocapitalize="off" spellcheck="false" required minlength="20" maxlength="4096"><button id="show-token" type="button" class="text-button" aria-label="Hiện token">Hiện</button></div>
+      <p id="connect-error" class="form-error" role="alert" hidden></p>
+      <button id="connect-submit" type="submit" class="primary-button full-width">Kết nối <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="privacy-note">Token chỉ được giữ trong bộ nhớ máy chủ chạy web này. Ngắt kết nối sẽ xóa phiên sử dụng.</p>
+    <button id="dialog-demo" class="text-button demo-link">Chưa kết nối? Xem thử giao diện</button>
+    <button id="disconnect-button" class="disconnect-button" hidden>Ngắt kết nối tài khoản</button>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
